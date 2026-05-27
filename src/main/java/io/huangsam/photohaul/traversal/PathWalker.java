@@ -2,12 +2,10 @@ package io.huangsam.photohaul.traversal;
 
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.stream.Stream;
-
 import static org.slf4j.LoggerFactory.getLogger;
 
 /**
@@ -15,6 +13,7 @@ import static org.slf4j.LoggerFactory.getLogger;
  * files based on a given rule set.
  */
 public record PathWalker(Path sourceRoot, PathRuleSet pathRuleSet) {
+
     private static final Logger LOG = getLogger(PathWalker.class);
 
     /**
@@ -24,11 +23,6 @@ public record PathWalker(Path sourceRoot, PathRuleSet pathRuleSet) {
      * @param photoCollector collector to process matching files
      */
     public void traverse(@NonNull PhotoCollector photoCollector) {
-        LOG.debug("Start traversal of {}", sourceRoot);
-        try (Stream<Path> sourceStream = Files.walk(sourceRoot)) {
-            sourceStream.parallel().filter(pathRuleSet::matches).forEach(photoCollector::addPhoto);
-        } catch (IOException e) {
-            LOG.error("Abort traversal of {}: {}", sourceRoot, e.getMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,9 +9,13 @@ import org.jspecify.annotations.NonNull;
  * Base class for {@link Migrator} implementations to reduce boilerplate.
  */
 public abstract class AbstractMigrator implements Migrator {
+
     protected final PhotoResolver photoResolver;
+
     protected final boolean dryRun;
+
     protected long successCount = 0L;
+
     protected long failureCount = 0L;
 
     protected AbstractMigrator(PhotoResolver photoResolver, boolean dryRun) {
@@ -21,17 +25,17 @@ public abstract class AbstractMigrator implements Migrator {
 
     @Override
     public long getSuccessCount() {
-        return successCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getFailureCount() {
-        return failureCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws Exception {
-        // Default no-op for most migrators
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,10 +46,6 @@ public abstract class AbstractMigrator implements Migrator {
      */
     @NonNull
     protected String resolvePath(@NonNull Photo photo) {
-        try {
-            return photoResolver.resolveString(photo);
-        } catch (ResolutionException e) {
-            return "Other";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,12 +2,12 @@ package io.huangsam.photohaul.resolution;
 
 import io.huangsam.photohaul.model.Photo;
 import org.jspecify.annotations.NonNull;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
 public record PhotoResolver(List<Function<Photo, String>> photoFunctions) {
+
     /**
      * Get default photo resolver with year-based resolution.
      *
@@ -15,7 +15,7 @@ public record PhotoResolver(List<Function<Photo, String>> photoFunctions) {
      */
     @NonNull
     public static PhotoResolver getDefault() {
-        return new PhotoResolver(List.of(PhotoFunction.yearTaken()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -24,16 +24,9 @@ public record PhotoResolver(List<Function<Photo, String>> photoFunctions) {
      * @param photo photo to resolve
      * @return list of path components
      */
-    public @NonNull List<String> resolveList(@NonNull Photo photo) {
-        List<String> list = new ArrayList<>();
-        for (Function<Photo, String> fn : photoFunctions) {
-            String out = fn.apply(photo);
-            if (out == null) {
-                throw new ResolutionException("Got null while resolving " + photo.name());
-            }
-            list.add(out);
-        }
-        return list;
+    @NonNull
+    public List<String> resolveList(@NonNull Photo photo) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,8 +36,9 @@ public record PhotoResolver(List<Function<Photo, String>> photoFunctions) {
      * @param delimiter delimiter for joining components
      * @return resolved path string
      */
-    public @NonNull String resolveString(@NonNull Photo photo, @NonNull String delimiter) {
-        return String.join(delimiter, resolveList(photo));
+    @NonNull
+    public String resolveString(@NonNull Photo photo, @NonNull String delimiter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,8 +47,9 @@ public record PhotoResolver(List<Function<Photo, String>> photoFunctions) {
      * @param photo photo to resolve
      * @return resolved path string
      */
-    public @NonNull String resolveString(@NonNull Photo photo) {
-        return resolveString(photo, "/");
+    @NonNull
+    public String resolveString(@NonNull Photo photo) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,6 +58,6 @@ public record PhotoResolver(List<Function<Photo, String>> photoFunctions) {
      * @return number of functions
      */
     public int size() {
-        return photoFunctions.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

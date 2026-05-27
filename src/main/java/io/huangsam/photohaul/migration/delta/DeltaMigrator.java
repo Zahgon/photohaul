@@ -6,14 +6,12 @@ import io.huangsam.photohaul.migration.state.MigrationStateFile;
 import io.huangsam.photohaul.model.Photo;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.attribute.FileTime;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-
 import static org.slf4j.LoggerFactory.getLogger;
 
 /**
@@ -35,10 +33,15 @@ import static org.slf4j.LoggerFactory.getLogger;
  * incorrectly marked as migrated.
  */
 public class DeltaMigrator implements Migrator {
+
     private static final Logger LOG = getLogger(DeltaMigrator.class);
 
-    private final @NonNull Migrator delegate;
-    private final @NonNull MigrationStateFile stateFile;
+    @NonNull
+    private final Migrator delegate;
+
+    @NonNull
+    private final MigrationStateFile stateFile;
+
     private final boolean dryRun;
 
     private long skippedCount = 0L;
@@ -58,22 +61,12 @@ public class DeltaMigrator implements Migrator {
 
     @Override
     public void migratePhotos(@NonNull Collection<Photo> photos) {
-        // Load existing state
-        stateFile.load();
-
-        MigrationBatch batch = filterPhotosNeedingMigration(photos);
-
-        if (batch.photosToMigrate().isEmpty()) {
-            return;
-        }
-
-        performMigrationAndUpdateState(batch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MigrationBatch filterPhotosNeedingMigration(@NonNull Collection<Photo> photos) {
         List<Photo> photosToMigrate = new ArrayList<>();
         List<FileState> fileStates = new ArrayList<>();
-
         for (Photo photo : photos) {
             try {
                 FileState currentState = createFileState(photo);
@@ -91,21 +84,15 @@ public class DeltaMigrator implements Migrator {
                 fileStates.add(null);
             }
         }
-
-        LOG.info("Delta migration: {} files to migrate, {} files skipped (unchanged)",
-                photosToMigrate.size(), skippedCount);
-
+        LOG.info("Delta migration: {} files to migrate, {} files skipped (unchanged)", photosToMigrate.size(), skippedCount);
         return new MigrationBatch(photosToMigrate, fileStates);
     }
 
     private void performMigrationAndUpdateState(@NonNull MigrationBatch batch) {
         long previousSuccessCount = delegate.getSuccessCount();
-
         // Delegate actual migration
         delegate.migratePhotos(batch.photosToMigrate());
-
         long successfulMigrations = delegate.getSuccessCount() - previousSuccessCount;
-
         if (successfulMigrations > 0 && !dryRun) {
             recordSuccessfulMigrations(batch.fileStates(), successfulMigrations);
         }
@@ -121,7 +108,6 @@ public class DeltaMigrator implements Migrator {
                 stateFile.recordMigration(fileState);
             }
         }
-
         // Save updated state
         try {
             stateFile.save();
@@ -132,12 +118,12 @@ public class DeltaMigrator implements Migrator {
 
     @Override
     public long getSuccessCount() {
-        return delegate.getSuccessCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getFailureCount() {
-        return delegate.getFailureCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,12 +132,12 @@ public class DeltaMigrator implements Migrator {
      * @return the number of skipped files
      */
     public long getSkippedCount() {
-        return skippedCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws Exception {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NonNull

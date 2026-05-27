@@ -2,13 +2,13 @@ package io.huangsam.photohaul.resolution;
 
 import io.huangsam.photohaul.model.Photo;
 import org.jspecify.annotations.NonNull;
-
 import java.nio.file.attribute.FileTime;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.function.Function;
 
 public class PhotoFunction {
+
     /**
      * Create function to extract aperture metadata.
      *
@@ -16,7 +16,7 @@ public class PhotoFunction {
      */
     @NonNull
     public static Function<Photo, String> aperture() {
-        return Photo::aperture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -26,7 +26,7 @@ public class PhotoFunction {
      */
     @NonNull
     public static Function<Photo, String> flash() {
-        return Photo::flash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +36,7 @@ public class PhotoFunction {
      */
     @NonNull
     public static Function<Photo, String> focalLength() {
-        return Photo::focalLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +46,7 @@ public class PhotoFunction {
      */
     @NonNull
     public static Function<Photo, String> make() {
-        return Photo::make;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +56,7 @@ public class PhotoFunction {
      */
     @NonNull
     public static Function<Photo, String> model() {
-        return Photo::model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +66,7 @@ public class PhotoFunction {
      */
     @NonNull
     public static Function<Photo, String> shutterSpeed() {
-        return Photo::shutterSpeed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,12 +76,7 @@ public class PhotoFunction {
      */
     @NonNull
     public static Function<Photo, String> yearModified() {
-        return photo -> {
-            FileTime modifiedTime = photo.modifiedAt();
-            return (modifiedTime == null)
-                    ? null
-                    : String.valueOf(modifiedTime.toInstant().atZone(ZoneId.systemDefault()).getYear());
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,11 +86,6 @@ public class PhotoFunction {
      */
     @NonNull
     public static Function<Photo, String> yearTaken() {
-        return photo -> {
-            LocalDateTime takenTime = photo.takenAt();
-            return (takenTime == null)
-                    ? null
-                    : String.valueOf(takenTime.getYear());
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

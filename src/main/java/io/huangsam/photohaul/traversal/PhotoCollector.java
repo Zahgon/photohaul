@@ -3,13 +3,14 @@ package io.huangsam.photohaul.traversal;
 import io.huangsam.photohaul.model.MetadataService;
 import io.huangsam.photohaul.model.Photo;
 import org.jspecify.annotations.NonNull;
-
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class PhotoCollector {
+
     private final ConcurrentHashMap<Path, Photo> photoIndex = new ConcurrentHashMap<>();
+
     private final MetadataService metadataService;
 
     public PhotoCollector() {
@@ -25,8 +26,9 @@ public class PhotoCollector {
      *
      * @return collection of photos
      */
-    public @NonNull Collection<Photo> getPhotos() {
-        return photoIndex.values();
+    @NonNull
+    public Collection<Photo> getPhotos() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -35,6 +37,6 @@ public class PhotoCollector {
      * @param path path to the photo file
      */
     public void addPhoto(@NonNull Path path) {
-        photoIndex.put(path, new Photo(path, metadataService.getSupplier(path)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

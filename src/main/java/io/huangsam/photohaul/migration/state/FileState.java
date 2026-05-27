@@ -1,7 +1,6 @@
 package io.huangsam.photohaul.migration.state;
 
 import org.jspecify.annotations.NonNull;
-
 import java.util.Objects;
 
 /**
@@ -11,11 +10,8 @@ import java.util.Objects;
  * has changed since its last migration: the path, file size in bytes,
  * and last modified timestamp in milliseconds since epoch.
  */
-public record FileState(
-        @NonNull String path,
-        long size,
-        long lastModifiedMillis
-) {
+public record FileState(@NonNull String path, long size, long lastModifiedMillis) {
+
     /**
      * Constructs a FileState with validation.
      *
@@ -44,6 +40,6 @@ public record FileState(
      * @return true if size and lastModifiedMillis match
      */
     public boolean matches(@NonNull FileState other) {
-        return this.size == other.size && this.lastModifiedMillis == other.lastModifiedMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

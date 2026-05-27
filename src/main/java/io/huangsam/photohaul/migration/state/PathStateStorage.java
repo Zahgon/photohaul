@@ -2,7 +2,6 @@ package io.huangsam.photohaul.migration.state;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -14,7 +13,9 @@ import java.nio.file.Path;
  * <p>Stores the state file at the specified root path on the local filesystem.
  */
 public class PathStateStorage implements StateFileStorage {
-    private final @NonNull Path rootPath;
+
+    @NonNull
+    private final Path rootPath;
 
     /**
      * Creates a PathStateStorage for the given root path.
@@ -26,18 +27,13 @@ public class PathStateStorage implements StateFileStorage {
     }
 
     @Override
-    public @Nullable String readStateFile(@NonNull String fileName) throws IOException {
-        Path statePath = rootPath.resolve(fileName);
-        if (!Files.exists(statePath)) {
-            return null;
-        }
-        return Files.readString(statePath, StandardCharsets.UTF_8);
+    @Nullable
+    public String readStateFile(@NonNull String fileName) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeStateFile(@NonNull String fileName, @NonNull String content) throws IOException {
-        Files.createDirectories(rootPath);
-        Path statePath = rootPath.resolve(fileName);
-        Files.writeString(statePath, content, StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

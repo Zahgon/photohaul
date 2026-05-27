@@ -10,11 +10,9 @@ import io.huangsam.photohaul.migration.state.StateFileStorage;
 import io.huangsam.photohaul.resolution.PhotoResolver;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
 import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.Map;
-
 import static org.slf4j.LoggerFactory.getLogger;
 
 /**
@@ -22,21 +20,17 @@ import static org.slf4j.LoggerFactory.getLogger;
  * migration strategy.
  */
 public class MigratorFactory {
+
     private static final Logger LOG = getLogger(MigratorFactory.class);
 
     /**
      * Registers default migrator factories.
      */
     public void registerDefaults() {
-        register(MigratorMode.PATH, new PathMigratorFactory());
-        register(MigratorMode.DROPBOX, new DropboxMigratorFactory());
-        register(MigratorMode.GOOGLE_DRIVE, new GoogleDriveMigratorFactory());
-        register(MigratorMode.SFTP, new SftpMigratorFactory());
-        register(MigratorMode.S3, new S3MigratorFactory());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final Map<MigratorMode, MigratorFactoryStrategy> registry = new EnumMap<>(MigratorMode.class);
-
 
     /**
      * Registers a migrator factory strategy for a given mode.
@@ -45,7 +39,7 @@ public class MigratorFactory {
      * @param factory the factory strategy to register
      */
     public void register(@NonNull MigratorMode mode, @NonNull MigratorFactoryStrategy factory) {
-        registry.put(mode, factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,33 +50,25 @@ public class MigratorFactory {
      * @param resolver photo resolver for target path
      * @return migrator instance
      */
-    public @NonNull Migrator make(@NonNull MigratorMode mode, @NonNull Settings settings, PhotoResolver resolver) {
-        MigratorFactoryStrategy strategy = registry.get(mode);
-        if (strategy == null) {
-            throw new IllegalArgumentException("Unsupported migrator mode: " + mode);
-        }
-        Migrator baseMigrator = strategy.create(settings, resolver);
-
-        // Wrap with DeltaMigrator if delta migration is enabled
-        if (settings.isDeltaEnabled()) {
-            return wrapWithDeltaMigrator(baseMigrator, mode, settings);
-        }
-
-        return baseMigrator;
+    @NonNull
+    public Migrator make(@NonNull MigratorMode mode, @NonNull Settings settings, PhotoResolver resolver) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private @NonNull Migrator wrapWithDeltaMigrator(@NonNull Migrator baseMigrator, @NonNull MigratorMode mode,
-            @NonNull Settings settings) {
-        StateFileStorage stateStorage = switch (mode) {
-            case PATH -> new PathStateStorage(getPathTargetDirectory(settings));
+    @NonNull
+    private Migrator wrapWithDeltaMigrator(@NonNull Migrator baseMigrator, @NonNull MigratorMode mode, @NonNull Settings settings) {
+        StateFileStorage stateStorage = switch(mode) {
+            case PATH ->
+                new PathStateStorage(getPathTargetDirectory(settings));
             // Delta migration for cloud storage types requires additional implementation
             // For now, they use local state storage as a fallback
-            case DROPBOX, GOOGLE_DRIVE, SFTP, S3 -> {
-                // Use source path for state storage as fallback for cloud destinations
-                Path sourcePath = settings.getSourcePath();
-                LOG.info("Using local state storage at {} for {} destination", sourcePath, mode);
-                yield new PathStateStorage(sourcePath);
-            }
+            case DROPBOX, GOOGLE_DRIVE, SFTP, S3 ->
+                {
+                    // Use source path for state storage as fallback for cloud destinations
+                    Path sourcePath = settings.getSourcePath();
+                    LOG.info("Using local state storage at {} for {} destination", sourcePath, mode);
+                    yield new PathStateStorage(sourcePath);
+                }
         };
         LOG.info("Delta migration enabled for mode {}", mode);
         MigrationStateFile stateFile = new MigrationStateFile(stateStorage);
@@ -91,7 +77,6 @@ public class MigratorFactory {
 
     @NonNull
     private Path getPathTargetDirectory(@NonNull Settings settings) {
-        return settings.fileSystem().getPath(System.getProperty("user.home"))
-                .resolve(settings.getValue("path.target"));
+        return settings.fileSystem().getPath(System.getProperty("user.home")).resolve(settings.getValue("path.target"));
     }
 }

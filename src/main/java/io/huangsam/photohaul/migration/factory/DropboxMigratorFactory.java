@@ -12,11 +12,10 @@ import org.jspecify.annotations.NonNull;
  * Factory for creating DropboxMigrator instances.
  */
 public class DropboxMigratorFactory implements MigratorFactoryStrategy {
+
     @Override
-    public @NonNull Migrator create(@NonNull Settings settings, @NonNull PhotoResolver resolver) {
-        String target = settings.getValue("dbx.target");
-        DbxRequestConfig config = DbxRequestConfig.newBuilder(settings.getValue("dbx.clientId")).build();
-        DbxClientV2 client = new DbxClientV2(config, settings.getValue("dbx.accessToken"));
-        return new DropboxMigrator(target, resolver, client, settings.isDryRun());
+    @NonNull
+    public Migrator create(@NonNull Settings settings, @NonNull PhotoResolver resolver) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -4,19 +4,19 @@ import io.huangsam.photohaul.model.Photo;
 import io.huangsam.photohaul.resolution.PhotoResolver;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Collection;
-
 import static org.slf4j.LoggerFactory.getLogger;
 
 public class PathMigrator extends AbstractMigrator {
+
     private static final Logger LOG = getLogger(PathMigrator.class);
 
     private final Path targetRoot;
+
     private final Action migratorAction;
 
     public PathMigrator(Path target, PhotoResolver resolver, Action action, boolean dryRun) {
@@ -27,18 +27,7 @@ public class PathMigrator extends AbstractMigrator {
 
     @Override
     public final void migratePhotos(@NonNull Collection<Photo> photos) {
-        LOG.debug("Start path migration to {}", targetRoot);
-        photos.forEach(photo -> {
-            Path targetPath = getTargetPath(photo);
-            LOG.trace("Move {} to {}", photo.name(), targetPath);
-            try {
-                migratePhoto(targetPath, photo);
-                successCount++;
-            } catch (IOException e) {
-                LOG.error("Cannot move {}: {}", photo.name(), e.getMessage());
-                failureCount++;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NonNull
@@ -53,9 +42,11 @@ public class PathMigrator extends AbstractMigrator {
             return;
         }
         Files.createDirectories(target);
-        switch (migratorAction) {
-            case MOVE -> Files.move(photo.path(), photoLocation, StandardCopyOption.REPLACE_EXISTING);
-            case COPY -> Files.copy(photo.path(), photoLocation, StandardCopyOption.REPLACE_EXISTING);
+        switch(migratorAction) {
+            case MOVE ->
+                Files.move(photo.path(), photoLocation, StandardCopyOption.REPLACE_EXISTING);
+            case COPY ->
+                Files.copy(photo.path(), photoLocation, StandardCopyOption.REPLACE_EXISTING);
         }
     }
 
@@ -64,12 +55,12 @@ public class PathMigrator extends AbstractMigrator {
      * The {@code echo} op is good to try before settling on other actions.
      */
     public enum Action {
+
         /**
          * Move the photo from its original location to the target path.
          * Permanently removes the photo from its original location.
          */
         MOVE,
-
         /**
          * Copy the photo from its original location to the target path.
          * The original photo remains untouched.

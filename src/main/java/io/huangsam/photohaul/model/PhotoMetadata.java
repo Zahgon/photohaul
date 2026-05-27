@@ -15,16 +15,8 @@ import java.time.format.DateTimeFormatter;
  * @param flash        The flash setting used.
  * @param iso          The ISO speed rating.
  */
-public record PhotoMetadata(
-    LocalDateTime takenAt,
-    String make,
-    String model,
-    String focalLength,
-    String shutterSpeed,
-    String aperture,
-    String flash,
-    String iso
-) {
+public record PhotoMetadata(LocalDateTime takenAt, String make, String model, String focalLength, String shutterSpeed, String aperture, String flash, String iso) {
+
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy:MM:dd HH:mm:ss");
 
     public static final PhotoMetadata EMPTY = new PhotoMetadata(null, null, null, null, null, null, null, null);
@@ -35,6 +27,6 @@ public record PhotoMetadata(
      * @return formatted date string or null if takenAt is null
      */
     public String formatTakenAt() {
-        return (takenAt == null) ? null : takenAt.format(DATE_FORMATTER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,6 @@
 package io.huangsam.photohaul.model;
 
 import org.jspecify.annotations.NonNull;
-
 import java.nio.file.Path;
 import java.util.function.Supplier;
 
@@ -9,6 +8,7 @@ import java.util.function.Supplier;
  * Service for managing photo metadata extraction.
  */
 public class MetadataService {
+
     private final MetadataExtractor extractor;
 
     public MetadataService() {
@@ -25,7 +25,8 @@ public class MetadataService {
      * @param path The path to the photo file.
      * @return A supplier that will extract metadata when called.
      */
-    public @NonNull Supplier<PhotoMetadata> getSupplier(@NonNull Path path) {
-        return () -> extractor.extract(path);
+    @NonNull
+    public Supplier<PhotoMetadata> getSupplier(@NonNull Path path) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

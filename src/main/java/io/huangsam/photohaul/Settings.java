@@ -3,7 +3,6 @@ package io.huangsam.photohaul;
 import io.huangsam.photohaul.migration.MigratorMode;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.FileSystem;
@@ -12,12 +11,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Properties;
-
 import static org.slf4j.LoggerFactory.getLogger;
 
 public record Settings(Properties properties, FileSystem fileSystem) {
+
     private static final Logger LOG = getLogger(Settings.class);
+
     private static final String CONFIG_FILE_SYSTEM_PROPERTY = "photohaul.config";
+
     private static final String CONFIG_FILE_DEFAULT = "config.properties";
 
     /**
@@ -29,12 +30,7 @@ public record Settings(Properties properties, FileSystem fileSystem) {
      */
     @NonNull
     public static Settings getDefault() {
-        String configFileName = System.getProperty(CONFIG_FILE_SYSTEM_PROPERTY);
-        if (configFileName == null || configFileName.isEmpty()) {
-            configFileName = CONFIG_FILE_DEFAULT;
-        }
-        LOG.info("Use config file from {}: {}", CONFIG_FILE_SYSTEM_PROPERTY, configFileName);
-        return load(configFileName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,45 +48,8 @@ public record Settings(Properties properties, FileSystem fileSystem) {
      * @throws RuntimeException      if the settings file cannot be parsed.
      */
     public static Settings load(@NonNull String name) {
-        Properties properties = new Properties();
-        boolean fromClasspath = true;
-
-        // Resolve input stream from classpath first, then filesystem fallback
-        InputStream resolved = Settings.class.getClassLoader().getResourceAsStream(name);
-        if (resolved == null) {
-            fromClasspath = false;
-            Path fsPath = Paths.get(name);
-            try {
-                if (Files.exists(fsPath)) {
-                    resolved = Files.newInputStream(fsPath);
-                    LOG.info("Loaded settings from filesystem: {}", fsPath.toAbsolutePath());
-                }
-            } catch (IOException e) {
-                LOG.error("Error opening settings file from filesystem '{}': {}", name, e.getMessage());
-                throw new RuntimeException("Failed to open settings file: " + name, e);
-            }
-        }
-
-        // Load properties from the resolved input stream
-        try (InputStream input = resolved) {
-            if (input == null) {
-                LOG.error("Settings file '{}' not found in classpath or filesystem.", name);
-                throw new IllegalStateException("Required settings file not found: " + name);
-            }
-
-            properties.load(input);
-
-            if (fromClasspath) {
-                LOG.info("Loaded settings from classpath: {}", name);
-            }
-        } catch (IOException e) {
-            LOG.error("Error reading settings file '{}': {}", name, e.getMessage());
-            throw new RuntimeException("Failed to load settings file: " + name, e);
-        }
-
-        return new Settings(properties, FileSystems.getDefault());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Retrieves a mandatory string value from settings. Throws NullPointerException if key is not found.
@@ -99,13 +58,9 @@ public record Settings(Properties properties, FileSystem fileSystem) {
      * @return The string value associated with the key.
      * @throws NullPointerException if the key is not found.
      */
-    public @NonNull String getValue(String key) {
-        String value = properties.getProperty(key);
-        if (value == null) {
-            LOG.error("Mandatory settings key '{}' not found.", key);
-            throw new NullPointerException("Settings key '" + key + "' is missing.");
-        }
-        return value;
+    @NonNull
+    public String getValue(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,8 +71,7 @@ public record Settings(Properties properties, FileSystem fileSystem) {
      * @return The string value, or the default if not found.
      */
     public String getValue(String key, String other) {
-        String value = properties.getProperty(key);
-        return (value == null) ? other : value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,9 +81,9 @@ public record Settings(Properties properties, FileSystem fileSystem) {
      * @return The resolved source path.
      * @throws IllegalArgumentException if "path.source" is missing.
      */
-    public @NonNull Path getSourcePath() {
-        String relativeSourcePath = getValue("path.source");
-        return fileSystem.getPath(System.getProperty("user.home")).resolve(relativeSourcePath);
+    @NonNull
+    public Path getSourcePath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,8 +92,9 @@ public record Settings(Properties properties, FileSystem fileSystem) {
      * @return The MigratorMode enum value.
      * @throws IllegalArgumentException if "migrator.mode" is missing or invalid.
      */
-    public @NonNull MigratorMode getMigratorMode() {
-        return MigratorMode.valueOf(getValue("migrator.mode"));
+    @NonNull
+    public MigratorMode getMigratorMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,7 +107,7 @@ public record Settings(Properties properties, FileSystem fileSystem) {
      * @return true if delta migration is enabled (delta.enabled=true), false by default
      */
     public boolean isDeltaEnabled() {
-        return Boolean.parseBoolean(getValue("delta.enabled", "false"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,6 +120,6 @@ public record Settings(Properties properties, FileSystem fileSystem) {
      * @return true if dry run is enabled (dryrun.enabled=true), false by default
      */
     public boolean isDryRun() {
-        return Boolean.parseBoolean(getValue("dryrun.enabled", "false"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

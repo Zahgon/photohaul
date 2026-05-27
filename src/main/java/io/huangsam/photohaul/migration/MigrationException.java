@@ -8,6 +8,7 @@ package io.huangsam.photohaul.migration;
  * an additional constructor field.
  */
 public class MigrationException extends RuntimeException {
+
     private final MigratorMode mode;
 
     public MigrationException(String message, MigratorMode mode) {
@@ -16,6 +17,6 @@ public class MigrationException extends RuntimeException {
     }
 
     public MigratorMode getMode() {
-        return mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

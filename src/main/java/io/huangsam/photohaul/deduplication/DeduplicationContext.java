@@ -2,7 +2,6 @@ package io.huangsam.photohaul.deduplication;
 
 import io.huangsam.photohaul.model.Photo;
 import org.jspecify.annotations.NonNull;
-
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -11,7 +10,9 @@ import java.util.Map;
  * Context for photo deduplication, holding unique photos and statistics.
  */
 class DeduplicationContext {
+
     private final Map<String, Photo> uniquePhotos = new LinkedHashMap<>();
+
     private int duplicateCount = 0;
 
     /**
@@ -21,11 +22,7 @@ class DeduplicationContext {
      * @param photo The photo.
      */
     public void addUnique(@NonNull String key, @NonNull Photo photo) {
-        if (!uniquePhotos.containsKey(key)) {
-            uniquePhotos.put(key, photo);
-        } else {
-            duplicateCount++;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -35,14 +32,14 @@ class DeduplicationContext {
      * @return true if the key exists.
      */
     public boolean contains(@NonNull String key) {
-        return uniquePhotos.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Mark a photo as a duplicate.
      */
     public void markDuplicate() {
-        duplicateCount++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +48,7 @@ class DeduplicationContext {
      * @return duplicate count.
      */
     public int getDuplicateCount() {
-        return duplicateCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,6 +58,6 @@ class DeduplicationContext {
      */
     @NonNull
     public Collection<Photo> getUniquePhotos() {
-        return uniquePhotos.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

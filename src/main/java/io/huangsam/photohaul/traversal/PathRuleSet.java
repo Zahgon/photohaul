@@ -1,27 +1,23 @@
 package io.huangsam.photohaul.traversal;
 
 import org.jspecify.annotations.NonNull;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Predicate;
 
 public record PathRuleSet(List<Predicate<Path>> rules) {
+
     @NonNull
     public static PathRuleSet getDefault() {
-        return new PathRuleSet(List.of(
-                Files::isRegularFile,
-                PathRule.isPublic(),
-                PathRule.validExtensions().or(PathRule.isImageContent()),
-                PathRule.minimumBytes(100L)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean matches(Path path) {
-        return rules.stream().allMatch(rule -> rule.test(path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        return rules.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

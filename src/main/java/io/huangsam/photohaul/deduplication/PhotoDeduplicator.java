@@ -3,7 +3,6 @@ package io.huangsam.photohaul.deduplication;
 import io.huangsam.photohaul.model.Photo;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Collection;
@@ -11,7 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 import static org.slf4j.LoggerFactory.getLogger;
 
 /**
@@ -21,6 +19,7 @@ import static org.slf4j.LoggerFactory.getLogger;
  * and keeps only the first occurrence of each unique file.
  */
 public class PhotoDeduplicator {
+
     private static final Logger LOG = getLogger(PhotoDeduplicator.class);
 
     /**
@@ -41,32 +40,16 @@ public class PhotoDeduplicator {
      */
     @NonNull
     public Collection<Photo> deduplicate(@NonNull Collection<Photo> photos) {
-        Map<Long, List<Photo>> photosBySize = groupBySize(photos);
-        DeduplicationContext context = new DeduplicationContext();
-
-        DeduplicationStrategy fullHash = new FullHashStrategy();
-        DeduplicationStrategy partialHash = new PartialHashStrategy();
-        DeduplicationStrategy sizeBased = new SizeBasedStrategy();
-
-        for (List<Photo> sizeGroup : photosBySize.values()) {
-            sizeBased.process(sizeGroup, context, (group, ctx, next) ->
-                partialHash.process(group, ctx, (g, c, n) ->
-                    fullHash.process(g, c, null)
-                )
-            );
-        }
-
-        LOG.info("Deduplication complete: {} unique photos, {} duplicates removed",
-                context.getUniquePhotos().size(), context.getDuplicateCount());
-        return context.getUniquePhotos();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private @NonNull Map<Long, List<Photo>> groupBySize(@NonNull Collection<Photo> photos) {
-        return photos.stream()
-            .collect(Collectors.groupingBy(this::safeGetFileSize, LinkedHashMap::new, Collectors.toList()));
+    @NonNull
+    private Map<Long, List<Photo>> groupBySize(@NonNull Collection<Photo> photos) {
+        return photos.stream().collect(Collectors.groupingBy(this::safeGetFileSize, LinkedHashMap::new, Collectors.toList()));
     }
 
-    private @NonNull Long safeGetFileSize(@NonNull Photo photo) {
+    @NonNull
+    private Long safeGetFileSize(@NonNull Photo photo) {
         try {
             return getFileSize(photo);
         } catch (IOException e) {

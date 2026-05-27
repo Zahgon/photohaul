@@ -2,7 +2,6 @@ package io.huangsam.photohaul.model;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,8 +16,11 @@ import java.util.function.Supplier;
  * during photo collection.
  */
 public class Photo {
+
     private final Path path;
+
     private final Supplier<PhotoMetadata> metadataSupplier;
+
     private PhotoMetadata metadata;
 
     public Photo(@NonNull Path path) {
@@ -41,7 +43,7 @@ public class Photo {
      */
     @NonNull
     public String name() {
-        return path.getFileName().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +53,7 @@ public class Photo {
      */
     @NonNull
     public Path path() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +63,7 @@ public class Photo {
      */
     @Nullable
     public String taken() {
-        return metadata().formatTakenAt();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,7 +73,7 @@ public class Photo {
      */
     @Nullable
     public String make() {
-        return metadata().make();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +83,7 @@ public class Photo {
      */
     @Nullable
     public String model() {
-        return metadata().model();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +93,7 @@ public class Photo {
      */
     @Nullable
     public String focalLength() {
-        return metadata().focalLength();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +103,7 @@ public class Photo {
      */
     @Nullable
     public String shutterSpeed() {
-        return metadata().shutterSpeed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +113,7 @@ public class Photo {
      */
     @Nullable
     public String aperture() {
-        return metadata().aperture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +123,7 @@ public class Photo {
      */
     @Nullable
     public String flash() {
-        return metadata().flash();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +133,7 @@ public class Photo {
      */
     @Nullable
     public String iso() {
-        return metadata().iso();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,11 +143,7 @@ public class Photo {
      */
     @Nullable
     public FileTime modifiedAt() {
-        try {
-            return Files.getLastModifiedTime(path);
-        } catch (IOException e) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +153,7 @@ public class Photo {
      */
     @Nullable
     public LocalDateTime takenAt() {
-        return metadata().takenAt();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,27 +161,24 @@ public class Photo {
      *
      * @return photo metadata
      */
-    public synchronized @NonNull PhotoMetadata metadata() {
-        if (metadata == null) {
-            metadata = metadataSupplier.get();
-        }
-        return metadata;
+    @NonNull
+    public synchronized PhotoMetadata metadata() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) { return true; }
-        if (!(obj instanceof Photo other)) { return false; }
-        return path.equals(other.path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return path.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public @NonNull String toString() {
-        return "Photo{path=" + path + "}";
+    @NonNull
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

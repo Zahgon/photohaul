@@ -10,21 +10,23 @@ import io.huangsam.photohaul.resolution.PhotoResolver;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-
 import static org.slf4j.LoggerFactory.getLogger;
 
 public class GoogleDriveMigrator extends AbstractMigrator {
+
     private static final Logger LOG = getLogger(GoogleDriveMigrator.class);
+
     private static final String MIME_FOLDER = "application/vnd.google-apps.folder";
 
     private final String targetRoot;
+
     private final Drive driveService;
+
     private final HttpTransport httpTransport;
 
     public GoogleDriveMigrator(String target, PhotoResolver resolver, Drive service, HttpTransport transport, boolean dryRun) {
@@ -36,31 +38,16 @@ public class GoogleDriveMigrator extends AbstractMigrator {
 
     @Override
     public void migratePhotos(@NonNull Collection<Photo> photos) {
-        LOG.debug("Start Drive migration to {}", targetRoot);
-        photos.forEach(photo -> {
-            String targetPath = getTargetPath(photo);
-            LOG.trace("Move {} to {}", photo.name(), targetPath);
-            if (dryRun) {
-                LOG.info("Dry-run {} to Google Drive path: {}/{}", photo.path(), targetPath, photo.name());
-                successCount++;
-                return;
-            }
-            try {
-                String folderId = createDriveFolder(targetPath);
-                createDrivePhoto(folderId, photo);
-            } catch (IOException | NullPointerException e) {
-                LOG.error("Cannot move {}: {}", photo.name(), e.getMessage());
-                failureCount++;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws Exception {
-        httpTransport.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private @NonNull String getTargetPath(Photo photo) {
+    @NonNull
+    private String getTargetPath(Photo photo) {
         return resolvePath(photo);
     }
 
@@ -72,20 +59,13 @@ public class GoogleDriveMigrator extends AbstractMigrator {
         if (targetPath.isEmpty()) {
             return targetRoot;
         }
-
         File folderMetadata = new File();
         folderMetadata.setName(targetPath);
         folderMetadata.setMimeType(MIME_FOLDER);
         folderMetadata.setParents(List.of(targetRoot));
-
-        File folderSuccess = driveService.files().create(folderMetadata)
-                .setFields("id")
-                .execute();
-
+        File folderSuccess = driveService.files().create(folderMetadata).setFields("id").execute();
         String folderId = folderSuccess.getId();
-
         LOG.trace("Folder created: {}", folderId);
-
         return folderId;
     }
 
@@ -95,25 +75,17 @@ public class GoogleDriveMigrator extends AbstractMigrator {
             successCount++;
             return;
         }
-
         String contentType = Files.probeContentType(photo.path());
         if (contentType == null) {
             throw new IOException("Missing MIME type: " + photo.path());
         }
-
         File photoMetadata = new File();
         photoMetadata.setName(photo.name());
         photoMetadata.setParents(List.of(folderId));
-
         java.io.File photoFile = new java.io.File(photo.path().toString());
         FileContent photoContent = new FileContent(contentType, photoFile);
-
-        File photoSuccess = driveService.files().create(photoMetadata, photoContent)
-                .setFields("id")
-                .execute();
-
+        File photoSuccess = driveService.files().create(photoMetadata, photoContent).setFields("id").execute();
         LOG.trace("Photo created: {}", photoSuccess.getId());
-
         successCount++;
     }
 
